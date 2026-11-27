@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>CleanTV AI</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+    <header>
+        <div class="brand">CleanTV <span>AI</span></div>
+        <div class="tagline">Samsung Tizen · dashboard &amp; asisten</div>
+        <div id="clock" class="clock">--:--</div>
+    </header>
+
+    <nav>
+        <button class="tab active" data-tab="home">Dashboard</button>
+        <button class="tab" data-tab="ai">AI Agent</button>
+        <button class="tab" data-tab="guide">Panduan</button>
+    </nav>
+
+    <main>
+        <section id="home" class="page active">
+            <div class="cards">
+                <div class="card">
+                    <h3>Perangkat</h3>
+                    <p id="device">Memuat…</p>
+                </div>
+                <div class="card">
+                    <h3>Jaringan</h3>
+                    <p id="network">Memuat…</p>
+                </div>
+                <div class="card">
+                    <h3>Perisai Iklan</h3>
+                    <p id="shield">DNS manual</p>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="btnDns" class="primary">Cara blokir iklan</button>
+                <button id="btnClean">Cara bersihkan TV</button>
+                <button id="btnAsk">Tanya AI</button>
+            </div>
+
+            <div id="homeMsg" class="message"></div>
+        </section>
+
+        <section id="ai" class="page">
+            <div id="chat" class="chat">
+                <div class="bubble ai">Halo! Saya CleanTV AI versi Tizen. Tanyakan cara membersihkan TV Samsung, mengatur DNS, atau info perangkat.</div>
+            </div>
+            <div class="inputrow">
+                <input id="prompt" type="text" placeholder="Tulis pesan…" />
+                <button id="send" class="primary">Kirim</button>
+            </div>
+            <details class="config">
+                <summary>Pengaturan AI cloud (opsional)</summary>
+                <input id="apiKey" type="password" placeholder="API key" />
+                <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+                <input id="model" type="text" placeholder="gpt-4o-mini" />
+                <button id="saveCfg">Simpan</button>
+            </details>
+        </section>
+
+        <section id="guide" class="page">
+            <h2>Blokir iklan di Samsung</h2>
+            <ol>
+                <li>Tekan <b>Home</b> → <b>Settings</b> → <b>All Settings</b>.</li>
+                <li>Pilih <b>Connection</b> → <b>Network</b> → <b>Network Status</b>.</li>
+                <li>Pilih <b>IP Settings</b> → <b>DNS Setting</b> → <b>Enter manually</b>.</li>
+                <li>Isi DNS <code>94.140.14.14</code> (AdGuard) lalu OK.</li>
+                <li>Kalau TV mendukung <b>Private DNS</b>, isi <code>dns.adguard-dns.com</code>.</li>
+            </ol>
+
+            <h2>Membersihkan TV Samsung</h2>
+            <ol>
+                <li><b>Settings</b> → <b>Support</b> → <b>Device Care</b> → <b>Start</b>.</li>
+                <li>Hapus app yang tidak dipakai: <b>Home</b> → tahan app → <b>Remove</b>.</li>
+                <li>Matikan <b>Usage &amp; Diagnostics</b> dan <b>Advertising ID</b> bila ada.</li>
+            </ol>
+
+            <h2>Batas Tizen</h2>
+            <p>
+                Tizen tidak memberi app pihak ketiga akses untuk menghapus cache app lain,
+                mematikan app sistem, atau memblokir iklan di dalam app seperti YouTube.
+                App ini fokus ke dashboard, panduan, dan AI — bukan debloat paksa.
+            </p>
+        </section>
+    </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

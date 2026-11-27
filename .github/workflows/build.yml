@@ -1,0 +1,83 @@
+name: Build CleanTV AI
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+
+      - name: Set up Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon --console=plain
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk CleanTV-AI-1.0.0.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CleanTV-AI-debug
+          path: CleanTV-AI-1.0.0.apk
+          retention-days: 30
+
+      - name: Publish release (main only)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: CleanTV AI v1.0.0
+          make_latest: true
+          files: CleanTV-AI-1.0.0.apk
+          body: |
+            ## CleanTV AI 1.0.0 — Android TV
+
+            APK debug siap sideload. Unduh `CleanTV-AI-1.0.0.apk` di bawah.
+
+            **Pasang di TV:**
+            ```
+            adb connect <IP_TV>:5555
+            adb install -r CleanTV-AI-1.0.0.apk
+            ```
+
+            **Izin yang disarankan (sekali saja):**
+            ```
+            adb shell pm grant com.cleantv.ai android.permission.WRITE_SECURE_SETTINGS
+            ```
+
+            **Fitur:** launcher bersih, pembersih cache/proses, blokir iklan via Private DNS,
+            deteksi bloat + debloat (root/device owner/script ADB), AI agent lokal & cloud.
+
+            Catatan: build debug ditandatangani dengan debug key. Untuk TV Samsung (Tizen),
+            lihat folder `tizen/` — butuh build Tizen Studio terpisah.
